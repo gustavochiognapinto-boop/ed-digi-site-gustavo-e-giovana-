@@ -1,28 +1,191 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<!-- 
+  [A11y/WCAG]: O atributo 'lang' é obrigatório para que os leitores de tela
+  saibam a pronúncia e o idioma correto na leitura do conteúdo.
+-->
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina | Moda Sustentável e Atemporal</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Bem vindo ao nosso site </h1>
-    <h2>Esse site é voltado para a tecnologia.por que somos uma empresa de tecnologia</h2>
-    <p>Esse site te ensinara a montar um pc , te dendo melhores dicas para montar O MELHOR PC </p>
-    <P>Primeiro vamos começar pelo processador.
-        As melhores marcas de processador são:
 
-        <ul>
-            <li>°INTEL </li> 
-            °AMD (Advanced Micro Devices)
-            °APPLE 
-            °QUALLCOOM
-            °MediaTek
+  <!-- 
+    [A11y/WCAG 2.1 - 2.4.1]: Link de atalho invisível que aparece ao pressionar Tab.
+    Permite que usuários de teclado pulem o menu e vão direto ao conteúdo principal.
+  -->
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
 
-        </ul>
+  <!-- 
+    [Semântica]: <header> indica o cabeçalho da página ou de uma seção.
+  -->
+  <header class="header-principal">
+    <div class="container header-container">
       
+      <!-- Marca / Logo da empresa -->
+      <a href="#" class="logo" aria-label="Lumina Moda - Ir para página inicial">
+        Lumina
+      </a>
 
-    </P>
+      <!-- 
+        [Semântica/A11y]: <nav> define o bloco de navegação. 
+        'aria-label' diferencia este menu caso haja outros na página.
+      -->
+      <nav aria-label="Navegação Principal">
+        <!-- 
+          Listas (<ul>, <li>) ajudam os leitores de tela a informarem a quantidade
+          de itens presentes na navegação (ex: "Link 1 de 4").
+        -->
+        <ul class="menu">
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#colecoes">Coleções</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 
+    [Semântica]: <main> representa o conteúdo principal e exclusivo do documento.
+    'id="conteudo-principal"' é o alvo do link de atalho (skip-link).
+    'tabindex="-1"' garante foco direto via JavaScript ou link de atalho sem alterar a ordem natural.
+  -->
+  <main id="conteudo-principal" tabindex="-1">
+
+    <!-- SEÇÃO HERO / APRESENTAÇÃO INSTITUCIONAL -->
+    <!-- [Semântica]: <section> é uma seção genérica estruturada por um cabeçalho. -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container hero-container">
+        <!-- [Semântica]: Apenas UM <h1> por página, representando a hierarquia principal. -->
+        <h1 id="titulo-hero">Moda consciente, elegante e feita para durar.</h1>
+        <p>A Lumina veste quem valoriza a sustentabilidade sem abrir mão da sofisticação e do conforto.</p>
+        <!-- Simulador de botão de ação interativo utilizando a tag semântica de link -->
+        <a href="#colecoes" class="btn btn-primary">Conhecer Coleções</a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE -->
+    <section id="sobre" class="sobre" aria-labelledby="titulo-sobre">
+      <div class="container">
+        <h2 id="titulo-sobre">Nossa História & Propósito</h2>
+        <p>Fundada em 2024, a Lumina nasceu com o propósito de transformar a indústria têxtil. Trabalhamos exclusivamente com tecidos orgânicos, produção ética e fornecedores locais, garantindo elegância com pegada ecológica reduzida.</p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO COLEÇÕES -->
+    <section id="colecoes" class="colecoes" aria-labelledby="titulo-colecoes">
+      <div class="container">
+        <h2 id="titulo-colecoes">Coleções em Destaque</h2>
+        
+        <div class="cards-grid">
+          
+          <!-- Card 1 -->
+          <!-- [Semântica]: <article> para conteúdo independente e autoconteúdo. -->
+          <article class="card">
+            <!-- [A11y]: 'alt' descritivo. Imagem meramente ilustrativa usa 'alt=""' se for decorativa. -->
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Modelo vestindo casaco oversized em tom bege de algodão orgânico">
+            <div class="card-body">
+              <h3>Coleção Outono Minimalista</h3>
+              <p>Peças neutras, confortáveis e atemporais confeccionadas em algodão 100% orgânico.</p>
+              <a href="#" class="btn btn-secondary" aria-label="Ver detalhes da Coleção Outono Minimalista">Explorar Coleção</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=80" alt="Camisas de linho penduradas em cabides de madeira">
+            <div class="card-body">
+              <h3>Linho Essencial</h3>
+              <p>Leveza e respirabilidade para o dia a dia. Vestuário feito de fibras sustentáveis de linho.</p>
+              <a href="#" class="btn btn-secondary" aria-label="Ver detalhes da Coleção Linho Essencial">Explorar Coleção</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" alt="Detalhe de calça jeans sustentável de lavagem clara">
+            <div class="card-body">
+              <h3>Jeans Consciente</h3>
+              <p>Jeans produzido com 95% menos água e corantes naturais biodegradáveis.</p>
+              <a href="#" class="btn btn-secondary" aria-label="Ver detalhes da Coleção Jeans Consciente">Explorar Coleção</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO CONTATO -->
+    <section id="contato" class="contato" aria-labelledby="titulo-contato">
+      <div class="container">
+        <h2 id="titulo-contato">Fale Conosco</h2>
+        <p>Dúvidas sobre tamanhos, entregas ou parcerias? Envie uma mensagem para nossa equipe.</p>
+
+        <!-- 
+          [A11y/WCAG]: Formulário com acessibilidade total.
+          - Utiliza tags <form>, <label> com atributo 'for' associado ao 'id' do <input>/<textarea>.
+          - 'aria-required="true"' para alertar leitores de tela sobre campos obrigatórios.
+        -->
+        <form action="#" method="POST" class="formulario-contato">
+          
+          <div class="campo-grupo">
+            <!-- 
+              [A11y]: A tag <label> DEVE estar explicitamente vinculada ao input através dos atributos 'for' e 'id'.
+            -->
+            <label for="nome">Nome Completo <span aria-hidden="true">*</span></label>
+            <input type="text" id="nome" name="nome" required aria-required="true" autocomplete="name">
+          </div>
+
+          <div class="campo-grupo">
+            <label for="email">E-mail <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" required aria-required="true" autocomplete="email">
+          </div>
+
+          <div class="campo-grupo">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option value="duvida">Dúvida sobre produtos</option>
+              <option value="troca">Troca ou devolução</option>
+              <option value="parceria">Parcerias</option>
+              <option value="outro">Outro assunto</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
+            <textarea id="mensagem" name="mensagem" rows="5" required aria-required="true"></textarea>
+          </div>
+
+          <!-- [A11y]: 'type="submit"' indica ação clara do botão para navegadores e leitores -->
+          <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 
+    [Semântica]: <footer> representa o rodapé com informações de direitos autorais,
+    links secundários e detalhes da empresa.
+  -->
+  <footer class="footer-principal">
+    <div class="container footer-container">
+      <p>&copy; 2026 Lumina Moda Sustentável S.A. Todos os direitos reservados.</p>
+      
+      <nav aria-label="Links úteis do rodapé">
+        <ul class="menu-footer">
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">Trocas e Devoluções</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
 </body>
 </html>

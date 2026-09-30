@@ -1,0 +1,386 @@
+/* ==========================================================================
+   1. RESET BÁSICO E CONFIGURAÇÕES GERAIS (A11Y & BOX-SIZING)
+   ========================================================================== */
+
+/*
+  [CSS]: box-sizing: border-box faz com que padding e border não aumentem
+  o tamanho total do elemento, facilitando a gestão do layout Flexbox.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+  [A11y/WCAG]: Definimos cores com alto contraste.
+  - Fundo: #FFFFFF (Branco)
+  - Texto: #1A1A1A (Quase preto - Razão de contraste > 15:1, excedendo a norma AA de 4.5:1)
+  - Tipografia simples com 'line-height' adequado para legibilidade (mínimo 1.5).
+*/
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background-color: #ffffff;
+}
+
+/*
+  [A11y/WCAG 2.1 - 2.4.7]: FOCO VISÍVEL OBRIGATÓRIO.
+  Garante uma borda de foco azul e bem destacada para quem navega usando a tecla TAB.
+  Usamos :focus-visible para que a borda apareça no teclado sem incomodar no clique do mouse.
+*/
+:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
+/*
+  Link de atalho para acessibilidade (Pular para o conteúdo)
+  Escondido visualmente fora da tela, mas acessível via navegação por teclado (Tab).
+*/
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  background: #005fcc;
+  color: #ffffff;
+  padding: 12px 20px;
+  z-index: 1000;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* ==========================================================================
+   2. CONTAINERS E ESTRUTURA GERAL (FLEXBOX)
+   ========================================================================== */
+
+/* Centralização universal de seções com largura máxima legível */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Seções estruturadas com espaçamento vertical respirável */
+section {
+  padding: 60px 0;
+}
+
+/* ==========================================================================
+   3. CABEÇALHO E NAVEGAÇÃO (FLEXBOX)
+   ========================================================================== */
+
+.header-principal {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 
+  [Flexbox]: 'display: flex' alinha o logo de um lado e o menu do outro.
+  - 'justify-content: space-between': Empurra os elementos para as extremidades.
+  - 'align-items: center': Alinha verticalmente os elementos ao centro.
+*/
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* 
+  [Flexbox]: Alinha os itens do menu horizontalmente.
+  - 'list-style: none': Remove os marcadores de lista.
+  - 'gap: 24px': Cria espaçamento uniforme entre os links do menu sem usar margins manuais.
+*/
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: #334155;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 0;
+  transition: color 0.2s ease;
+}
+
+/* Alto contraste no hover mantendo a legibilidade */
+.menu a:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   4. SEÇÃO HERO / APRESENTAÇÃO INSTITUCIONAL (FLEXBOX)
+   ========================================================================== */
+
+.hero {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+/* 
+  [Flexbox]: Organiza os textos e botão em coluna vertical centralizada.
+  - 'flex-direction: column': Empilha título, parágrafo e botão.
+  - 'align-items: center': Centraliza horizontalmente todos os itens filhos.
+*/
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  color: #0f172a;
+  max-width: 700px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #475569;
+  max-width: 600px;
+}
+
+/* ==========================================================================
+   5. BOTÕES E ELEMENTOS INTERATIVOS (A11Y)
+   ========================================================================== */
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Botão Principal: Contraste > 7:1 (Fundo #0f172a com texto #FFFFFF) */
+.btn-primary {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #1e293b;
+}
+
+/* Botão Secundário: Borda e texto escuro */
+.btn-secondary {
+  background-color: transparent;
+  color: #0f172a;
+  border-color: #0f172a;
+}
+
+.btn-secondary:hover {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   6. SEÇÃO COLEÇÕES E CARDS (FLEXBOX GRID RESPONSIVO)
+   ========================================================================== */
+
+.colecoes h2,
+.sobre h2,
+.contato h2 {
+  font-size: 2rem;
+  color: #0f172a;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.sobre p,
+.contato p {
+  text-align: center;
+  color: #475569;
+  max-width: 700px;
+  margin: 0 auto 30px auto;
+}
+
+/* 
+  [Flexbox]: Layout responsivo para os cards das coleções.
+  - 'flex-wrap: wrap': Permite que os cards passem para a próxima linha em telas menores.
+*/
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* 
+  [Flexbox]: Cada card ocupa uma coluna proporcional igual.
+  - 'flex: 1 1 300px': Permite crescer (1), encolher (1) e define tamanho base de 300px.
+*/
+.card {
+  flex: 1 1 300px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* 
+  [Flexbox]: Estica o corpo do card para manter os botões alinhados na base.
+  - 'flex-grow: 1': O texto ocupa o espaço sobressalente.
+*/
+.card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 16px;
+}
+
+.card-body h3 {
+  font-size: 1.3rem;
+  color: #0f172a;
+}
+
+.card-body p {
+  color: #475569;
+  flex-grow: 1; /* Garante que o botão fique sempre no final do card */
+  text-align: left;
+  margin: 0;
+}
+
+/* ==========================================================================
+   7. FORMULÁRIO ACESSÍVEL
+   ========================================================================== */
+
+.formulario-contato {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #f8fafc;
+  padding: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Rótulos visíveis e destacados para leitores e usuários */
+.campo-grupo label {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+/* 
+  Campos de Entrada (Input, Select, Textarea)
+  Tamanho e padding adequados para área de toque (mínimo 44px de altura recomendados pela WCAG).
+*/
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   8. RODAPÉ (FLEXBOX)
+   ========================================================================== */
+
+.footer-principal {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 40px 0;
+  margin-top: 60px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.menu-footer {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.menu-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   9. RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .header-container,
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu,
+  .menu-footer {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
